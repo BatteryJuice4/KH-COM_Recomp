@@ -1,0 +1,4 @@
+[submodule "gbarecomp"]
+	path = gbarecomp
+	url = https://github.com/BatteryJuice4/gbarecomp.git
+	branch = khcom

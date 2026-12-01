@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------
+# Copyrighted material: NEVER commit. Users supply their own dumps.
+# ---------------------------------------------------------------------
+*.gba
+*.GBA
+*.agb
+*.bin
+*.BIN
+rom/
+roms/
+bios/
+
+# Saves and savestates (contain game RAM / save data).
+saves/
+*.sav
+*.srm
+*.fla
+*.flash
+*.state
+*.state[0-9]*
+*.ss[0-9]*
+
+# Generated code is derived from the ROM. Regenerate locally with
+# gba_recompile; never commit.
+generated/*.c
+generated/*.cpp
+generated/*.h
+generated/*.json
+
+# ---------------------------------------------------------------------
+# Build and runtime output
+# ---------------------------------------------------------------------
+build/
+build-*/
+recomp_cache/
+recomp_cache*/
+recomp_coverage*.json
+recomp_master_misses*.toml.frag
+recomp_seed_proposals.toml
+proposals.toml
+hang_trace.csv
+hang_dump.log
+*.log
+*.csv
+*.frag
+*.bmp
+*.png
+*.ppm
+*.exe
+*.dll
+*.pdb
+
+# Per-user runtime configuration.
+bios.cfg
+rom.cfg
+keybinds.ini
+debug.ini
+*.local.toml
+*.local.ini
+
+# IDE / OS / tooling.
+.vs/
+.vscode/
+.idea/
+.claude/settings.local.json
+__pycache__/
+.DS_Store
+Thumbs.db
