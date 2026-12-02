@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(KingdomHeartsChainOfMemoriesRecomp CXX)
+project(KingdomHeartsChainOfMemoriesRecomp C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -23,6 +23,12 @@ add_subdirectory("${GBARECOMP_ROOT}" gbarecomp-core)
 
 file(GLOB KHCOM_GENERATED_SHARDS CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/generated/recompiled_[0-9][0-9][0-9].cpp")
+# The shards are ~13 MB each; -O3 on them needs far more compiler memory
+# than -O2 for little runtime gain. Same setting mstan's game repos use.
+if(NOT MSVC)
+    set_source_files_properties(${KHCOM_GENERATED_SHARDS} PROPERTIES
+        COMPILE_OPTIONS "-O2;-g0")
+endif()
 
 add_executable(KingdomHeartsChainOfMemoriesRecomp
     src/main.cpp

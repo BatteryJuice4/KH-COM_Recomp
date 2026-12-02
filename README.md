@@ -53,21 +53,43 @@ cd KH-COM_Recomp
 cmake -S gbarecomp -B gbarecomp/build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build gbarecomp/build --target gba_recompile
 
-# 2. Generate C++ from your ROM
+# 2. Recompile your BIOS (one time; output stays local, never committed)
+gbarecomp/build/gba_recompile \
+    --bios /path/to/gba_bios.bin \
+    --config gbarecomp/bios/gba_bios.toml \
+    --out gbarecomp/src/runtime/generated_bios
+
+# 3. Generate C++ from your ROM
 gbarecomp/build/gba_recompile \
     --rom /path/to/kh-com.gba \
     --config game.toml \
     --out generated
 
-# 3. Build the game
+# 4. Build the game
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 
-# 4. Run
+# 5. Run
 ./build/KingdomHeartsChainOfMemoriesRecomp --bios /path/to/gba_bios.bin --rom /path/to/kh-com.gba
 ```
 
 If you forgot `--recursive`, run `git submodule update --init --recursive`.
+The `generated/` shards are large; on a low-memory machine build with
+`cmake --build build -j1`.
+
+### BIOS: HLE (default) or LLE
+
+Like upstream gbarecomp, this project builds with the **HLE** BIOS by
+default: common BIOS calls (math, copies, decompression, interrupt waits)
+run as native code, while everything else, including the boot intro, runs
+the recompiled real BIOS. A full **LLE** build, which runs the recompiled
+BIOS for everything, must keep working:
+
+```sh
+cmake -S . -B build-lle -G Ninja -DCMAKE_BUILD_TYPE=Release -DGBARECOMP_BIOS_IMPLEMENTATION=LLE
+```
+
+The choice is made at build time; savestates are not shared between the two.
 
 ## Improving coverage
 
